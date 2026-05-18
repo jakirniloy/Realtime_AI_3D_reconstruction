@@ -408,13 +408,6 @@ Drop `.glb` file into Assets folder. Unity 2022+ supports glTF natively.
 ---
 
 ## Research Publication Guide
-
-### Suitable Venues
-- **CVPR / ICCV / ECCV** – if you improve reconstruction quality
-- **SIGGRAPH / SIGGRAPH Asia** – if the rendering is the contribution
-- **IEEE TPAMI / IJCV** – for journal-length work
-- **arXiv cs.CV** – pre-print for community visibility
-
 ### Novelty angles to develop
 1. **Real-time body-part-aware 3D reconstruction** from monocular RGB (no depth camera)
 2. **Fusion of skeleton priors + monocular depth** for better metric scale alignment
