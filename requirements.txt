@@ -1,0 +1,50 @@
+# ============================================================
+# Real-Time AI 3D Reconstruction Pipeline – Requirements
+# ============================================================
+# Python >= 3.10 recommended
+# CUDA 11.8+ for GPU acceleration (optional but strongly recommended)
+#
+# Install order matters:
+#   1. PyTorch first (see note below)
+#   2. pip install -r requirements.txt
+
+# ── Core Computer Vision ────────────────────────────────────
+opencv-python>=4.9.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# ── Pose Estimation ─────────────────────────────────────────
+mediapipe>=0.10.9
+
+# ── Object Detection & Segmentation ─────────────────────────
+ultralytics>=8.2.0          # YOLOv8 (includes YOLO-seg)
+# segment-anything           # SAM: install from GitHub (see README)
+
+# ── Depth Estimation ────────────────────────────────────────
+# MiDaS is loaded via torch.hub – no separate install needed
+# PyTorch: install separately for your CUDA version:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+timm>=0.9.0                 # required by MiDaS DPT models
+
+# ── 3D Processing ───────────────────────────────────────────
+open3d>=0.18.0
+trimesh>=4.3.0              # mesh I/O, boolean ops, convex hull
+scipy>=1.12.0               # KD-tree, spatial
+scikit-learn>=1.4.0         # DBSCAN clustering
+
+# ── Deep Learning ───────────────────────────────────────────
+# torch>=2.2.0              # Install manually! See above.
+# torchvision>=0.17.0       # Install manually!
+
+# ── Export / File I/O ───────────────────────────────────────
+pygltflib>=1.16.0           # .glb export
+pyobjloader>=1.0.0          # .obj loading (optional)
+
+# ── UI / Overlay ────────────────────────────────────────────
+imgui[glfw]>=2.0.0          # ImGui HUD (optional, for advanced UI)
+
+# ── Utilities ───────────────────────────────────────────────
+tqdm>=4.66.0
+pyyaml>=6.0.1
+loguru>=0.7.2
+dataclasses-json>=0.6.0
